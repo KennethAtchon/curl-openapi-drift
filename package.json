@@ -1,0 +1,8 @@
+{
+  "name": "curl-openapi-drift",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": { "test": "node --test test/check.test.ts test/regressions.test.ts", "demo": "node src/cli.ts --spec fixtures/openapi.json fixtures/docs" }
+}

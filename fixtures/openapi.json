@@ -1,0 +1,52 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Parcel API (synthetic)", "version": "1.0.0" },
+  "servers": [{ "url": "https://api.parcel.example/v1" }],
+  "security": [{ "key": [] }],
+  "paths": {
+    "/shipments": {
+      "get": {
+        "parameters": [
+          { "name": "status", "in": "query", "schema": { "type": "string" } },
+          { "$ref": "#/components/parameters/PageSize" },
+          { "name": "created", "in": "query", "style": "deepObject", "schema": { "type": "object" } }
+        ],
+        "responses": { "200": { "description": "ok" } }
+      },
+      "post": { "requestBody": {}, "responses": { "201": { "description": "created" } } }
+    },
+    "/shipments/{shipmentId}": {
+      "parameters": [{ "name": "shipmentId", "in": "path", "required": true, "schema": { "type": "string" } }],
+      "get": { "responses": { "200": { "description": "ok" } } },
+      "patch": { "responses": { "200": { "description": "ok" } } },
+      "delete": { "responses": { "204": { "description": "gone" } } }
+    },
+    "/shipments/export": {
+      "get": {
+        "parameters": [{ "name": "format", "in": "query", "required": true, "schema": { "enum": ["csv", "json"] } }],
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/rates": {
+      "get": {
+        "parameters": [
+          { "name": "from", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "to", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/search": {
+      "get": {
+        "parameters": [{ "name": "filter", "in": "query", "schema": { "type": "object", "properties": { "city": { "type": "string" } } } }],
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/{carrier}/status": { "get": { "responses": { "200": { "description": "ok" } } } },
+    "/depots/{depotId}": { "get": { "responses": { "200": { "description": "ok" } } } }
+  },
+  "components": {
+    "parameters": { "PageSize": { "name": "page_size", "in": "query", "schema": { "type": "integer" } } },
+    "securitySchemes": { "key": { "type": "apiKey", "in": "query", "name": "api_key" } }
+  }
+}
